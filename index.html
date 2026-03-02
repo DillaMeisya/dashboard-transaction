@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mini Dashboard - Dilla Dwi Meisya</title>
+    <meta name="description" content="Dashboard transaksi mini dengan tampilan modern dan premium" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  </head>
+  <body>
+    <!-- Animated background orbs -->
+    <div class="bg-orb bg-orb-1"></div>
+    <div class="bg-orb bg-orb-2"></div>
+    <div class="bg-orb bg-orb-3"></div>
+
+    <div class="dashboard">
+      <!-- Header -->
+      <header class="header">
+        <div class="header-left">
+          <div class="logo">
+            <i data-lucide="wallet"></i>
+          </div>
+          <div>
+            <h1>Dashboard Transaksi</h1>
+            <p class="subtitle">Kelola dan pantau semua transaksi Anda</p>
+          </div>
+        </div>
+        <div class="badge">
+          <i data-lucide="zap"></i>
+          <span>Live</span>
+        </div>
+      </header>
+
+      <!-- Search Bar -->
+      <div class="search-bar">
+        <i data-lucide="search"></i>
+        <input type="text" id="searchInput" placeholder="Cari nama customer..." />
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="actions">
+        <button id="loadBtn" class="btn btn-primary">
+          <i data-lucide="refresh-cw"></i> Load Data
+        </button>
+        <button id="showAllBtn" class="btn btn-outline">
+          <i data-lucide="layers"></i> Semua
+        </button>
+        <button id="filterBtn" class="btn btn-success">
+          <i data-lucide="check-circle"></i> Paid
+        </button>
+        <button id="filterUnpaidBtn" class="btn btn-danger">
+          <i data-lucide="alert-circle"></i> Unpaid
+        </button>
+      </div>
+
+      <!-- Stats Cards -->
+      <div class="stats-row">
+        <div id="total" class="stat-card stat-total">
+          <div class="stat-icon">
+            <i data-lucide="banknote"></i>
+          </div>
+          <div class="stat-info">
+            <span class="stat-label">Total Omzet</span>
+            <span class="stat-value" id="totalValue">Rp 0</span>
+          </div>
+        </div>
+        <div class="stat-card stat-count">
+          <div class="stat-icon">
+            <i data-lucide="receipt"></i>
+          </div>
+          <div class="stat-info">
+            <span class="stat-label">Transaksi</span>
+            <span class="stat-value" id="countValue">0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Transaction List -->
+      <div class="list-card">
+        <div class="list-header">
+          <div class="list-header-left">
+            <i data-lucide="clipboard-list"></i>
+            <h2>Daftar Transaksi</h2>
+          </div>
+          <span class="list-count" id="listCount">0 item</span>
+        </div>
+
+        <!-- Loading -->
+        <div id="loading" class="loading-state hidden">
+          <div class="spinner"></div>
+          <p>Mengambil data transaksi...</p>
+        </div>
+
+        <ul id="list"></ul>
+
+        <div id="empty-state" class="empty-state">
+          <i data-lucide="inbox" class="empty-icon"></i>
+          <p>Belum ada data. Klik <strong>Load Data</strong> untuk memulai.</p>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <footer class="footer">
+        <p>Made with <span class="heart">♥</span> by Dilla Dwi Meisya</p>
+      </footer>
+    </div>
+
+    <script src="script.js"></script>
+    <script>lucide.createIcons();</script>
+  </body>
+</html>
